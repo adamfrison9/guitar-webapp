@@ -1,13 +1,12 @@
-function ChordForm( {rootNote, chordType, setRootNote, setChordType, toggleForm} ) {
+function ChordForm( {rootNote, chordQuality, setRootNote, setChordQuality, toggleForm} ) {
     const notes = [
-        "A", "A#", "B",
-        "C", "C#", "D",
-        "D#", "E", "F",
-        "F#", "G", "G#"
+        "A", "A#", "B", "C",
+        "C#", "D", "D#", "E",
+        "F", "F#", "G", "G#"
     ];
 
-    const handleTypeChange = (event) => {
-        setChordType(event.target.value);
+    const handleQualityChange = (event) => {
+        setChordQuality(event.target.value);
     }
 
     const handleRootChange = (event) => {
@@ -26,7 +25,7 @@ function ChordForm( {rootNote, chordType, setRootNote, setChordType, toggleForm}
                 ))}
             </select>
 
-            <select value={chordType} onChange={handleTypeChange}>
+            <select value={chordQuality} onChange={handleQualityChange}>
                 <option value="Major">major</option>
                 <option value="Minor">minor</option>
             </select>

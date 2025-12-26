@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import './KeyHelper.css'
-import KeyEntry from './components/keyentry'
-import KeyForm from './components/keyform'
+import '../index.css'
+import KeyEntry from './keyentry'
+import KeyForm from './keyform'
 
-function KeyHelper() {
+function KeyLibrary() {
   const [isFormOpen, setIsFormOpen] = useState(true);
   const [rootNote, setRootNote] = useState("C")
   const [keyQuality, setKeyQuality] = useState("Major");
@@ -29,4 +29,4 @@ function KeyHelper() {
   );
 }
 
-export default KeyHelper;
+export default KeyLibrary;

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import './ChordLibrary.css'
-import ChordEntry from './components/chordentry'
-import ChordForm from './components/chordform'
+import '../ChordLibrary.css'
+import ChordEntry from './chordentry'
+import ChordForm from './chordform'
 
 function ChordLibrary() {
   // Define states

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import '../ChordLibrary.css'
 import ChordEntry from './chordentry'
 import ChordForm from './chordform'
+import '../Window.css'
 
-function ChordLibrary() {
+function ChordWindow() {
   // Define states
   const [isFormOpen, setIsFormOpen] = useState(true);
   const [rootNote, setRootNote] = useState("C")
@@ -30,4 +30,4 @@ function ChordLibrary() {
   );
 }
 
-export default ChordLibrary;
+export default ChordWindow;

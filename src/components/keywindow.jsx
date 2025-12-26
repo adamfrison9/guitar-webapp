@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import '../index.css'
 import KeyEntry from './keyentry'
 import KeyForm from './keyform'
+import '../Window.css'
 
-function KeyLibrary() {
+function KeyWindow() {
   const [isFormOpen, setIsFormOpen] = useState(true);
   const [rootNote, setRootNote] = useState("C")
   const [keyQuality, setKeyQuality] = useState("Major");
@@ -23,10 +23,9 @@ function KeyLibrary() {
 
   return (
     <div>
-      <h1>Key Entry</h1>
       <KeyEntry rootNote={rootNote} quality={keyQuality} toggleForm={toggleForm} />
     </div>
   );
 }
 
-export default KeyLibrary;
+export default KeyWindow;

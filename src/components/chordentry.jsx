@@ -16,7 +16,7 @@ function printNotes(notes)
     return result.join(" ");
 }
 
-function ChordEntry( { quality, rootNote, toggleForm } )
+function ChordEntry( { quality, rootNote, toggleForm, fullscreen } )
 {
     // Define strings
     const strings = ["E2", "A2", "D3", "G3", "B3", "E4"]
@@ -47,6 +47,26 @@ function ChordEntry( { quality, rootNote, toggleForm } )
     let myInterval = Note.distance(lowString, rootNote);
     let fret = Interval.semitones(myInterval);
     const notes = intervals.map(Note.transposeFrom(rootNote));
+
+    if (!fullscreen) {
+        return (
+            <div>
+                <h1>{rootNote} {quality} Chord</h1>
+
+                <div className="image-container">
+                    <img src={imgSource} alt={imgDesc} />
+                    
+                    <div className="string-labels">
+                        <p>{printNotes(notes)}</p>
+                    </div>
+
+                    <div className="fret-labels">
+                        <p>{fret+1}</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div>

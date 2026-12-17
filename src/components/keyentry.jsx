@@ -1,4 +1,6 @@
 import { Key, Chord } from "tonal";
+import ChordEntry from "./chordentry";
+import { useState } from 'react'
 
 function printChords(chords, quality)
 {
@@ -11,43 +13,64 @@ function printChords(chords, quality)
     {
         chord = Chord.get(chords[i]);
 
+        result[i] = {
+            plaintext: chords[i],
+            tonic: chord.tonic,
+            quality: chord.quality,
+            numeral: ""
+        }
+
         switch (chord.quality) {
             case "Major":
-                result[i] = numeralsUpper[i] + ". " + chords[i];
+                result[i].numeral = numeralsUpper[i] + ".";
                 break;
             case "Minor":
-                result[i] = numeralsLower[i] + ". " + chords[i];
+                result[i].numeral = numeralsLower[i] + ".";
                 break;
             case "Diminished":
-                result[i] = numeralsLower[i] + "°. " + chords[i];
+                result[i].numeral = numeralsLower[i] + "°.";
                 break;
             default:
-                result[i] = numeralsUpper[i] + ". " + chords[i];
+                result[i].numeral = numeralsUpper[i] + ".";
                 break;
         }
     }
 
-    return result.join(" ");
+    return result;
+}
+
+function ParseChord(text) {
+    let chord = Chord.get(text);
+    return chord;
 }
 
 function KeyEntry ( { quality, rootNote, toggleForm } )
 {
+    function handleChordChange(target) {
+        let chord = ParseChord(target);
+        setFocusQuality(chord.quality);
+        setFocusRoot(chord.tonic);
+    }
+
     // Find the chord names
     let myKey, myChords;
     switch (quality) {
         case "Major":
-            myKey = Key.majorKey("C");
+            myKey = Key.majorKey(rootNote);
             myChords = myKey.triads;
             break;
         case "Minor":
-            myKey = Key.minorKey("C");
+            myKey = Key.minorKey(rootNote);
             myChords = myKey.natural.triads;
             break;
         default:
-            myKey = Key.majorKey("C");
+            myKey = Key.majorKey(rootNote);
             myChords = myKey.triads;
             break;
     }
+
+    const [focusRoot, setFocusRoot] = useState(rootNote);
+    const [focusQuality, setFocusQuality] = useState(quality);
     
     return (
         <div>
@@ -55,7 +78,11 @@ function KeyEntry ( { quality, rootNote, toggleForm } )
 
             <h1>Key of {rootNote} {quality}</h1>
 
-            <p>{printChords(myChords)}</p>
+            {printChords(myChords).map((chord, i) =>
+            <button key={i} onClick={() => handleChordChange(chord.plaintext)}>{chord.numeral} {chord.plaintext}</button>
+            )}
+
+            <ChordEntry quality={focusQuality} rootNote={focusRoot} fullscreen={false}/>
         </div>
     );
 }

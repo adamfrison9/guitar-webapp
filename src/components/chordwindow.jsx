@@ -25,7 +25,7 @@ function ChordWindow() {
 
   return (
     <div>
-      <ChordEntry rootNote={rootNote} quality={chordQuality} toggleForm={toggleForm} />
+      <ChordEntry rootNote={rootNote} quality={chordQuality} toggleForm={toggleForm} fullscreen={true} />
     </div>
   );
 }

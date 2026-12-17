@@ -1,9 +1,8 @@
 function KeyForm( {rootNote, keyQuality, setRootNote, setKeyQuality, toggleForm} ) {
     const notes = [
-        "A", "A#", "B",
-        "C", "C#", "D",
-        "D#", "E", "F",
-        "F#", "G", "G#"
+        "A", "A#", "B", "C",
+        "C#", "D", "D#", "E",
+        "F", "F#", "G", "G#"
     ];
 
     const handleQualityChange = (event) => {
@@ -19,9 +18,9 @@ function KeyForm( {rootNote, keyQuality, setRootNote, setKeyQuality, toggleForm}
             <h1>Select Your Key</h1>
 
             <select value={rootNote} onChange={handleRootChange}>
-                {notes.map((root, i) => (
-                    <option key={i} value={root}>
-                        {root}
+                {notes.map((note, i) => (
+                    <option key={i} value={note}>
+                        {note}
                     </option>
                 ))}
             </select>
